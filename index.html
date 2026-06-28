@@ -1,0 +1,53 @@
+
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>xetase</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:radial-gradient(circle at top,#4b2d6b 0%,#2f1746 30%,#1a1030 65%,#0d0818 100%);overflow:hidden;display:grid;place-items:center;height:100vh}
+#snow{position:fixed;inset:0}
+.card{position:relative;z-index:2;width:360px;max-width:92%;padding:28px;border-radius:26px;background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(109,40,217,.12));backdrop-filter:blur(34px);border:1px solid rgba(145,170,255,.30);box-shadow:0 20px 70px rgba(168,85,247,.18),0 0 35px rgba(168,85,247,.12)}
+img{width:110px;height:110px;border-radius:50%;display:block;margin:auto;object-fit:cover;border:4px solid rgba(233,213,255,.8);box-shadow:0 0 20px #d8b4fe,0 0 40px #c084fc,0 0 70px #a855f7,0 0 100px rgba(168,85,247,.8);animation:pulse 2.5s ease-in-out infinite;}@keyframes pulse{50%{box-shadow:0 0 35px #e9d5ff,0 0 70px #c084fc,0 0 120px #9333ea;}}
+h1{text-align:center;color:#fff;letter-spacing:2px;text-shadow:0 0 18px rgba(160,190,255,.9)}
+.btn{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:15px 18px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(135deg,rgba(88,115,190,.24),rgba(68,97,168,.18));border:1px solid rgba(150,180,255,.25);box-shadow:0 8px 25px rgba(60,90,170,.22);backdrop-filter:blur(12px);transition:.35s}
+.btn:hover{background:linear-gradient(135deg,rgba(115,145,225,.38),rgba(88,120,200,.28));transform:translateY(-5px) scale(1.03);box-shadow:0 0 30px rgba(168,85,247,.55)}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);display:none;background:rgba(20,20,30,.9);color:#fff;padding:10px 16px;border-radius:12px}
+</style></head><body>
+<canvas id="snow"></canvas>
+<div class="card"><img src="1000066885.jpg"><h1>xetase</h1><p style='text-align:center;color:#b8c6ff;margin-top:-8px;margin-bottom:16px;font-size:14px'></p>
+<a class="btn" href="https://www.tiktok.com/t/ZTSF57cgv/" target="_blank"><span><i class="fab fa-tiktok"></i> TikTok</span><i class="fas fa-arrow-up-right-from-square"></i></a>
+<a class="btn" href="https://steamcommunity.com/profiles/76561199641524563/" target="_blank"><span><i class="fab fa-steam"></i> Steam</span><i class="fas fa-arrow-up-right-from-square"></i></a>
+<a class="btn" href="#" onclick="copyD();return false;"><span><i class="fab fa-discord"></i> Discord</span><i class="far fa-copy"></i></a>
+<a class="btn" href="https://github.com/koelodski" target="_blank"><span><i class="fab fa-github"></i> GitHub</span><i class="fas fa-arrow-up-right-from-square"></i></a>
+<a class="btn" href="https://music.sklane.com/8t3JppQb7BwQcHSW" target="_blank"><span><i class="fas fa-music"></i> lane</span><i class="fas fa-arrow-up-right-from-square"></i></a>
+<a class="btn" href="https://t.me/ManiacFromTagan" target="_blank"><span><i class="fab fa-telegram"></i> Telegram</span><i class="fas fa-arrow-up-right-from-square"></i></a></div>
+<div id=t class=toast>Username copied!</div>
+<script>
+async function copyD(){
+const u='worfexkyy',t=document.getElementById('t');
+try{
+ if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(u);}
+ else throw 0;
+}catch(e){
+ const i=document.createElement('input');
+ i.value=u;document.body.appendChild(i);i.select();i.setSelectionRange(0,99999);
+ document.execCommand('copy');
+ i.remove();
+}
+t.style.display='block';
+setTimeout(()=>t.style.display='none',1800);
+}
+const c=document.getElementById('snow'),x=c.getContext('2d');let w,h,p=[];function r(){w=c.width=innerWidth;h=c.height=innerHeight;p=[...Array(140)].map(()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*3,s:1+Math.random()*2}))}onresize=r;r();(function a(){x.clearRect(0,0,w,h);x.fillStyle='white';p.forEach(f=>{x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill();f.y+=f.s;f.x+=0.2;if(f.y>h){f.y=-5;f.x=Math.random()*w}});requestAnimationFrame(a)})();
+</script>
+
+
+<button id="musicBtn" style="position:fixed;top:20px;right:20px;z-index:9;padding:10px 14px;border:none;border-radius:12px;background:#8b5cf6;color:#fff;cursor:pointer">🔊</button>
+<audio id="bgMusic" loop><source src="music.mp3" type="audio/mpeg"></audio>
+<script>
+const m=document.getElementById('bgMusic'),b=document.getElementById('musicBtn');
+m.volume=0;
+async function start(){try{await m.play();let v=0;const i=setInterval(()=>{v+=0.05;m.volume=Math.min(v,1);if(v>=1)clearInterval(i)},120);}catch(e){}}
+start();
+document.addEventListener('click',start,{once:true});
+b.onclick=()=>{if(m.paused){start();b.textContent='🔊';}else{m.pause();b.textContent='🔇';}};
+</script>
+</body></html>
